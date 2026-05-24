@@ -111,6 +111,8 @@ a {
     border-bottom: 1px solid var(--border-color);
     padding: 1.25rem 0;
     transition: var(--transition-smooth);
+    --header-control-size: 44px;
+    --header-control-radius: 10px;
 }
 
 .brand-logo {
@@ -186,6 +188,8 @@ a {
     letter-spacing: 1px;
     font-size: 0.72rem;
     line-height: 1.1;
+    height: var(--header-control-size);
+    border-radius: var(--header-control-radius);
     transition: var(--transition-smooth);
 }
 
@@ -197,16 +201,42 @@ a {
 /* Ensure navbar utility toggles remain visible in both themes */
 .navbar-luxury #theme-toggle,
 .navbar-luxury #rtl-toggle {
-    width: 44px;
-    height: 44px;
+    width: var(--header-control-size);
+    height: var(--header-control-size);
     padding: 0 !important;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border: 1px solid var(--accent-gold) !important;
-    border-radius: 10px;
+    border-radius: var(--header-control-radius);
     background: transparent;
     color: var(--text-main);
+}
+
+.navbar-luxury .header-actions > a.nav-link-custom {
+    width: var(--header-control-size);
+    height: var(--header-control-size);
+    margin: 0 0.75rem 0 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--header-control-radius);
+}
+
+[dir="rtl"] .navbar-luxury .header-actions > a.nav-link-custom {
+    margin: 0 0 0 0.75rem !important;
+}
+
+[dir="rtl"] .navbar-luxury .brand-logo {
+    justify-content: flex-end;
+    text-align: right;
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+[dir="rtl"] .navbar-luxury .brand-logo svg {
+    direction: ltr;
+    unicode-bidi: isolate;
 }
 
 .navbar-luxury #theme-toggle:hover,
@@ -427,6 +457,14 @@ a {
     }
 }
 
+@media (min-width: 768px) and (max-width: 991px) {
+    .hero-split-image {
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center top !important;
+    }
+}
+
 /* Form refinement */
 .form-control-luxury::placeholder {
     color: var(--text-muted);
@@ -584,6 +622,15 @@ footer {
     text-shadow: 0 0 10px var(--accent-gold);
 }
 
+/* Footer newsletter input alignment */
+footer .col-md-4.col-lg-4>.d-flex {
+    align-items: flex-end;
+}
+
+footer .col-md-4.col-lg-4>.d-flex .form-control-luxury {
+    margin-bottom: 0;
+}
+
 /* Responsive Grid Fixes */
 @media (max-width: 1024px) {
     .hero-content h1 {
@@ -647,6 +694,10 @@ footer {
         padding: 0 1.5rem;
     }
 
+    .navbar-luxury {
+        --header-control-size: 38px;
+    }
+
     .hero-content h1 {
         font-size: 2.5rem;
     }
@@ -688,7 +739,7 @@ footer {
         align-items: center;
         justify-content: center;
         border: 1px solid var(--accent-gold) !important;
-        border-radius: 10px;
+        border-radius: var(--header-control-radius);
         color: var(--text-main);
         background: transparent;
     }
